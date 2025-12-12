@@ -1,0 +1,62 @@
+name: suklani_frontend_new
+description: "A new Flutter project."
+publish_to: 'none' # jangan publish ke pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.8.1 <4.0.0"
+
+dependencies:
+  flutter_secure_storage: ^8.1.0
+  flutter:
+    sdk: flutter
+  google_fonts: ^6.2.1
+
+  # UI
+  cupertino_icons: ^1.0.8
+  shimmer: ^3.0.0
+
+  # State Management
+  provider: ^6.1.2
+
+  # File & Image
+  file_picker: ^10.2.2
+  image_picker: ^1.1.2
+  image_cropper: ^9.1.0
+
+  # Networking & Data
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
+  path_provider: ^2.1.4
+  path: ^1.9.0
+  carousel_slider: ^5.0.0
+  # Tambahkan ini
+  dotted_border: ^2.1.0
+
+  # Caching image (untuk mempercepat loading gambar dari internet)
+  cached_network_image: ^3.3.1
+
+  # Format angka & tanggal
+  intl: ^0.20.2
+
+  # PDF Viewer
+  syncfusion_flutter_pdfviewer: ^30.2.5
+
+  crop_your_image: ^0.7.1
+
+  dio: ^5.9.0
+
+dependency_overrides:
+  flutter_plugin_android_lifecycle: ^2.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+    - assets/images/

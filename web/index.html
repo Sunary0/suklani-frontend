@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="suklani_frontend_new">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>suklani_frontend_new</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- ✅ Tambahkan CSS CropperJS -->
+  <link href="https://unpkg.com/cropperjs/dist/cropper.min.css" rel="stylesheet"/>
+  <style>
+    #cropperModal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    #cropperModal img {
+      max-width: 90%;
+      max-height: 80%;
+    }
+    #cropperModal button {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+
+  <!-- ✅ Tambahkan JS CropperJS -->
+  <script src="https://unpkg.com/cropperjs/dist/cropper.min.js"></script>
+
+  <!-- ✅ Fungsi helper -->
+  <script>
+    async function pickAndCropImage(aspectRatio) {
+      return new Promise((resolve) => {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.onchange = (e) => {
+          const file = e.target.files[0];
+          if (!file) return resolve(null);
+
+          const reader = new FileReader();
+          reader.onload = () => {
+            // Modal
+            const modal = document.createElement('div');
+            modal.id = "cropperModal";
+
+            const container = document.createElement('div');
+            container.style.textAlign = "center";
+            
+            const img = document.createElement('img');
+            img.src = reader.result;
+
+            const btn = document.createElement('button');
+            btn.innerText = "Crop";
+            btn.style.padding = "6px 12px";
+
+            container.appendChild(img);
+            container.appendChild(document.createElement('br'));
+            container.appendChild(btn);
+            modal.appendChild(container);
+            document.body.appendChild(modal);
+
+            const cropper = new Cropper(img, {
+              aspectRatio: aspectRatio,
+              viewMode: 1,
+              autoCropArea: 1,
+            });
+
+            btn.onclick = () => {
+              const canvas = cropper.getCroppedCanvas({
+                width: 500,
+                height: 500,
+              });
+              const dataUrl = canvas.toDataURL('image/png');
+              resolve(dataUrl);
+              cropper.destroy();
+              modal.remove();
+            };
+          };
+          reader.readAsDataURL(file);
+        };
+        input.click();
+      });
+    }
+  </script>
+</body>
+</html>

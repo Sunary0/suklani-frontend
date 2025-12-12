@@ -1,0 +1,41 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Flutter (Localhost Laptop)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": [
+        "--dart-define=API_ENV=local"
+      ]
+    },
+    {
+      "name": "Flutter (Android Emulator - 10.0.2.2)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": [
+        "--dart-define=API_ENV=local"
+      ]
+    },
+    {
+      "name": "Flutter (LAN - HP Fisik)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": [
+        "--dart-define=API_ENV=lan"
+      ]
+    },
+    {
+      "name": "Flutter (Production - API Suklani)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": [
+        "--dart-define=API_ENV=production"
+      ]
+    }
+  ]
+}
